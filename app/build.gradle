@@ -1,0 +1,78 @@
+plugins {
+    alias(libs.plugins.android.application)
+    id "org.jetbrains.kotlin.android" version "1.8.0"
+    id "org.jetbrains.kotlin.kapt" version "1.8.0"
+}
+
+android {
+    namespace 'com.coopbank.androidtencentnfi'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.coopbank.androidtencentnfi"
+        minSdk 21
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        kotlinOptions {
+            jvmTarget = '17'
+        }
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        packagingOptions {
+            pickFirst 'lib/arm64-v8a/libc++_shared.so'
+            pickFirst 'lib/armeabi/libc++_shared.so'
+            pickFirst 'lib/armeabi-v7a/libc++_shared.so'
+            pickFirst 'lib/arm64-v8a/libmarsxlog.so'
+            pickFirst 'lib/armeabi/libmarsxlog.so'
+            pickFirst 'lib/armeabi-v7a/libmarsxlog.so'
+            pickFirst 'lib/arm64-v8a/libv8jni.so'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+    implementation 'androidx.core:core-ktx:1.6.0'
+    implementation 'com.google.code.gson:gson:2.8.6'
+    implementation 'com.squareup.okhttp3:okhttp:3.12.13'
+    kapt 'com.tencent.tcmpp.android:mini_annotation_processor:1.5.3'
+    implementation 'com.tencent.tcmpp.android:mini_core:2.2.7'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    implementation 'com.tencent.tcmpp.android:mini_extra_qrcode:1.5.6'
+    implementation 'com.tencent.tcmpp.android:mini_extra_lbs:1.5.5'
+    implementation 'com.tencent.tcmpp.android:mini_extra_nfc:1.5.4'
+    implementation 'com.tencent.tcmpp.android:mini_extra_soter:1.5.4'
+    implementation 'com.tencent.tcmpp.android:mini_extra_clipboard:1.5.5'
+    implementation 'com.tencent.tcmpp.android:mini_extra_contact:1.5.3'
+    implementation 'com.tencent.tcmpp.android:mini_extra_pdf:1.5.2'
+    implementation 'com.tencent.tcmpp.android:mini_extra_media_support_lite:2.0.1'
+    implementation 'com.tencent.tcmpp.android:mini_extra_trtc_live:1.5.4'
+    implementation 'com.tencent.tcmpp.android:mini_extra_calendar:1.5.3'
+    implementation 'com.tencent.tcmpp.android:mini_extra_map:1.5.4'
+    implementation 'com.tencent.map.geolocation:TencentLocationSdk-openplatform:7.4.9'
+
+
+
+}
