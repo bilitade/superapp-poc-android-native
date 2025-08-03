@@ -1,10 +1,12 @@
-// MainActivity.java
 package com.coopbank.androidtencentnfi;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.ImageButton;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar; // support Toolbar
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,14 +27,45 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        recyclerView = new RecyclerView(this);
-        recyclerView.setLayoutManager(new GridLayoutManager(this, 2)); // 2 columns
-        setContentView(recyclerView);
+        setContentView(R.layout.activity_main);
 
+        // Setup toolbar
+        Toolbar toolbar = findViewById(R.id.topAppBar);
+        setSupportActionBar(toolbar);
+
+        // Find custom toolbar buttons and set listeners
+        ImageButton menuDrawer = findViewById(R.id.menuDrawer);
+        ImageButton modeToggle = findViewById(R.id.modeToggle);
+        ImageButton notificationIcon = findViewById(R.id.notificationIcon);
+
+        menuDrawer.setOnClickListener(v -> {
+            Toast.makeText(this, "Menu clicked", Toast.LENGTH_SHORT).show();
+            // TODO: Open navigation drawer here
+        });
+
+        modeToggle.setOnClickListener(v -> {
+            Toast.makeText(this, "Mode toggle clicked", Toast.LENGTH_SHORT).show();
+            // TODO: Implement dark/light mode toggle here
+        });
+
+        notificationIcon.setOnClickListener(v -> {
+            Toast.makeText(this, "Notifications clicked", Toast.LENGTH_SHORT).show();
+            // TODO: Open notifications screen here
+        });
+
+        // Setup RecyclerView
+        recyclerView = findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new GridLayoutManager(this, 2));
         adapter = new MiniAppAdapter(this, miniAppList);
         recyclerView.setAdapter(adapter);
 
         fetchMiniApps();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
+        getMenuInflater().inflate(R.menu.top_app_bar_menu, menu);
+        return true;
     }
 
     private void fetchMiniApps() {
