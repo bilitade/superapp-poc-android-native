@@ -1,32 +1,22 @@
 package com.coopbank.androidtencentnfi;
 
 import android.os.Bundle;
-import android.util.Log;
-import android.widget.ImageButton;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar; // support Toolbar
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.tencent.tmf.mini.api.TmfMiniSDK;
 import com.tencent.tmf.mini.api.bean.MiniApp;
 import com.tencent.tmf.mini.api.bean.MiniCode;
 import com.tencent.tmf.mini.api.bean.SearchOptions;
-import android.view.View;
-import android.widget.TextView;
-
 import java.util.ArrayList;
 import java.util.List;
 public class MainActivity extends AppCompatActivity {
 
-    private RecyclerView categoryRecyclerView;
     private CategoryAdapter categoryAdapter;
     private final List<CategoryMiniApps> categoriesList = new ArrayList<>();
 
-    private final String[] categories = {"Public Service", "Tourism"};
+    private final String[] categories = {"Public Service", "Entertainment","Cross-border E-commerce","Merchant self-operated","Logistics Services"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Toolbar and other UI setup as you have already
 
-        categoryRecyclerView = findViewById(R.id.categoryRecyclerView);
+        RecyclerView categoryRecyclerView = findViewById(R.id.categoryRecyclerView);
         categoryRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         categoryAdapter = new CategoryAdapter(this, categoriesList);
         categoryRecyclerView.setAdapter(categoryAdapter);

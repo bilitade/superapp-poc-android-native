@@ -18,7 +18,7 @@ android {
             jvmTarget = '17'
         }
         ndk {
-            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+            abiFilters 'arm64-v8a'
         }
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -30,6 +30,8 @@ android {
             pickFirst 'lib/armeabi/libmarsxlog.so'
             pickFirst 'lib/armeabi-v7a/libmarsxlog.so'
             pickFirst 'lib/arm64-v8a/libv8jni.so'
+            pickFirst 'lib/arm64-v8a/libtmf-gm.so'
+            pickFirst 'lib/armeabi-v7a/libtmf-gm.so'
         }
     }
 
