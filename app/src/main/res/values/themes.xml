@@ -1,6 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="ThemeOverlay.App.Toolbar" parent="ThemeOverlay.Material3.ActionBar">
+        <!-- Icon colors -->
+        <item name="colorControlNormal">?attr/colorOnPrimary</item>
+        <item name="colorControlActivated">?attr/colorPrimary</item>
+        <item name="colorControlHighlight">?attr/colorPrimaryVariant</item>
+
+        <!-- Text color -->
+        <item name="android:textColorPrimary">?attr/colorOnPrimary</item>
+    </style>
     <!-- Base application theme. -->
     <style name="Theme.Coopapp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/primary_00adef</item>
         <item name="colorPrimaryVariant">@color/primary_dark_007bb8</item>
@@ -19,7 +30,7 @@
         <item name="colorError">@color/error_b00020</item>
         <item name="colorOnError">@color/onerror_white_ffffff</item>
         <!-- System bar -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
         <item name="android:navigationBarColor">@color/surface_f8f9fa</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
     </style>

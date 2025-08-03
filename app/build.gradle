@@ -56,6 +56,7 @@ dependencies {
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
+    //noinspection GradleDependency
     implementation 'androidx.core:core-ktx:1.6.0'
     implementation 'com.google.code.gson:gson:2.8.6'
     implementation 'com.squareup.okhttp3:okhttp:3.12.13'
@@ -74,6 +75,8 @@ dependencies {
     implementation 'com.tencent.tcmpp.android:mini_extra_calendar:1.5.3'
     implementation 'com.tencent.tcmpp.android:mini_extra_map:1.5.4'
     implementation 'com.tencent.map.geolocation:TencentLocationSdk-openplatform:7.4.9'
+    implementation 'com.tencent.tcmpp.android:mini_extra_mbengine:2.2.0'
+
 
 
 

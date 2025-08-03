@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">coopapp</string>
+    <string name="app_logo">App Logo</string>
+    <string name="hi_sani">Hi, Sani!</string>
+    <string name="total_balance">Total Balance</string>
+    <string name="toggle_balance">Toggle Balance</string>
+    <string name="_12_345_67">12,345.67</string>
+    <string name="etb">ETB</string>
 </resources>

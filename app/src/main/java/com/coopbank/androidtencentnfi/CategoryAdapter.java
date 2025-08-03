@@ -34,7 +34,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.Catego
         holder.categoryLabel.setText(category.categoryName);
 
         MiniAppAdapter miniAppAdapter = new MiniAppAdapter(context, category.miniApps);
-        holder.recyclerView.setLayoutManager(new GridLayoutManager(context, 2));
+        holder.recyclerView.setLayoutManager(new GridLayoutManager(context, 3));
         holder.recyclerView.setAdapter(miniAppAdapter);
     }
 

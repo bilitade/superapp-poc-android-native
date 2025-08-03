@@ -10,19 +10,32 @@ pluginManagement {
 
         mavenCentral()
         gradlePluginPortal()
+
+        // Custom Maven Repos (add fallback)
         maven {
             url 'https://tcmpp-work-maven.pkg.coding.net/repository/tcmpp/android'
         }
+        maven {
+            url 'https://tmf-work-maven.pkg.coding.net/repository/tmf/android/'
+        }
+        maven {
+            url 'https://maven-dev.tcmppcloud.com/fHKFBbEjd/repository/maven-public/'
+        }
     }
 }
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-
         google()
         mavenCentral()
+        maven { url 'https://developer.huawei.com/repo/' }
+        maven { url "https://jitpack.io" }
         maven {
-            url 'https://tcmpp-work-maven.pkg.coding.net/repository/tcmpp/android'
+            url 'https://maven-dev.tcmppcloud.com/fHKFBbEjd/repository/maven-public/'
+        }
+        maven {
+            url 'https://tcmpp-work-maven.pkg.coding.net/repository/tcmpp/android/'
         }
     }
 }
