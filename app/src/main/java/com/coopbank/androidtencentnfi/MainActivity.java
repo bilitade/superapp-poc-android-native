@@ -1,105 +1,70 @@
 package com.coopbank.androidtencentnfi;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+import androidx.fragment.app.Fragment;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.tencent.tmf.mini.api.TmfMiniSDK;
-import com.tencent.tmf.mini.api.bean.MiniApp;
-import com.tencent.tmf.mini.api.bean.MiniCode;
-import com.tencent.tmf.mini.api.bean.SearchOptions;
 
-import java.util.ArrayList;
-import java.util.List;
+import org.json.JSONObject;
 
 public class MainActivity extends AppCompatActivity {
 
-    private CategoryAdapter categoryAdapter;
-    private final List<CategoryMiniApps> categoriesList = new ArrayList<>();
-
-    // Empty array will trigger "All Apps" logic
-//    private final String[] categories = {
-//            "Action", "Public Service", "Entertainment",
-//            "Cross-border E-commerce", "Merchant self-operated", "Logistics Services"
-//    };
-        private final String[] categories = {
-              };
+    private BottomNavigationView bottomNavigationView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        RecyclerView categoryRecyclerView = findViewById(R.id.categoryRecyclerView);
-        categoryRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        categoryAdapter = new CategoryAdapter(this, categoriesList);
-        categoryRecyclerView.setAdapter(categoryAdapter);
+        bottomNavigationView = findViewById(R.id.bottomNavigationView);
 
-        loadAllCategories();
-    }
-
-    private void loadAllCategories() {
-        categoriesList.clear();
-
-        if (categories == null || categories.length == 0) {
-            // No categories: fetch all apps under "All Apps"
-            SearchOptions options = new SearchOptions("", "", "");  // Fetch all apps
-
-            TmfMiniSDK.searchMiniApp(options, (code, msg, data) -> runOnUiThread(() -> {
-                List<MiniAppModel> miniApps = new ArrayList<>();
-                if (code == MiniCode.CODE_OK && data != null) {
-                    for (MiniApp app : data) {
-                        miniApps.add(new MiniAppModel(
-                                app.appId,
-                                app.name != null ? app.name : "Unnamed",
-                                app.iconUrl != null ? app.iconUrl : ""
-                        ));
-                    }
-                } else {
-                    Toast.makeText(MainActivity.this, "Failed to load apps: " + msg, Toast.LENGTH_SHORT).show();
-                }
-
-                categoriesList.add(new CategoryMiniApps("All Apps", miniApps));
-                categoryAdapter.notifyDataSetChanged();
-            }));
-        } else {
-            // Categories exist: fetch by category
-            fetchCategoryApps(0);
-        }
-    }
-
-    private void fetchCategoryApps(int index) {
-        if (index >= categories.length) {
-            categoryAdapter.notifyDataSetChanged();
-            return;
+        // Default fragment
+        if (savedInstanceState == null) {
+            loadFragment(new HomeFragment());
         }
 
-        String category = categories[index];
-        SearchOptions options = new SearchOptions("", category, "");
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
 
-        TmfMiniSDK.searchMiniApp(options, (code, msg, data) -> runOnUiThread(() -> {
-            List<MiniAppModel> miniApps = new ArrayList<>();
-            if (code == MiniCode.CODE_OK && data != null) {
-                for (MiniApp app : data) {
-                    miniApps.add(new MiniAppModel(
-                            app.appId,
-                            app.name != null ? app.name : "Unnamed",
-                            app.iconUrl != null ? app.iconUrl : ""
-                    ));
-                }
-            } else {
-                Toast.makeText(MainActivity.this, "Failed to load " + category + ": " + msg, Toast.LENGTH_SHORT).show();
+            if (id == R.id.nav_home) {
+                loadFragment(new HomeFragment());
+                return true;
+            } else if (id == R.id.nav_qr) {
+                // Just call scan without request code
+                TmfMiniSDK.scan(this);
+                return true;
+            } else if (id == R.id.nav_transactions) {
+                loadFragment(new TransactionFragment());
+                return true;
             }
 
-            categoriesList.add(new CategoryMiniApps(
-                    category.substring(0, 1).toUpperCase() + category.substring(1),
-                    miniApps
-            ));
+            return false;
+        });
+    }
 
-            fetchCategoryApps(index + 1);
-        }));
+    private void loadFragment(@NonNull Fragment fragment) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.nav_host_fragment, fragment)
+                .commit();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        JSONObject scanResult = TmfMiniSDK.getScanResult(requestCode, data);
+        if (scanResult != null) {
+            String result = scanResult.optString("result");
+            if (result != null && !result.isEmpty()) {
+                // Launch mini app with the scanned link
+                TmfMiniSDK.startMiniAppByLink(this, result, null);
+            }
+        }
     }
 }
