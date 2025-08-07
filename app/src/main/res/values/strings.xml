@@ -3,9 +3,13 @@
     <string name="app_logo">App Logo</string>
     <string name="hi_sani">Hi, Sani!</string>
     <string name="total_balance">Total Balance</string>
-    <string name="toggle_balance">Toggle Balance</string>
     <string name="_12_345_67">12,345.67</string>
     <string name="etb">ETB</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="profile_picture">Profile picture</string>
+    <string name="toggle_balance">Toggle balance visibility</string>
 </resources>

@@ -4,14 +4,14 @@
 
     <item
         android:id="@+id/action_mode_toggle"
-        android:icon="@drawable/icon_dark_mode"
+        android:icon="@drawable/icon_moon_white"
 
         android:title="Toggle Mode"
         app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_notifications"
-        android:icon="@drawable/icon_notification_dark"
+        android:icon="@drawable/icon_bell_white"
         android:title="Notifications"
         app:showAsAction="ifRoom" />
 

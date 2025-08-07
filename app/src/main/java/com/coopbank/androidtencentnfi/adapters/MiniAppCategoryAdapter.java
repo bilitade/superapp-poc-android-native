@@ -1,4 +1,4 @@
-package com.coopbank.androidtencentnfi;
+package com.coopbank.androidtencentnfi.adapters;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -9,14 +9,17 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.coopbank.androidtencentnfi.models.MiniAppCategory;
+import com.coopbank.androidtencentnfi.R;
+
 import java.util.List;
 
-public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.CategoryViewHolder> {
+public class MiniAppCategoryAdapter extends RecyclerView.Adapter<MiniAppCategoryAdapter.CategoryViewHolder> {
 
-    private final List<CategoryMiniApps> categories;
+    private final List<MiniAppCategory> categories;
     private final Context context;
 
-    public CategoryAdapter(Context context, List<CategoryMiniApps> categories) {
+    public MiniAppCategoryAdapter(Context context, List<MiniAppCategory> categories) {
         this.context = context;
         this.categories = categories;
     }
@@ -30,10 +33,11 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.Catego
 
     @Override
     public void onBindViewHolder(@NonNull CategoryViewHolder holder, int position) {
-        CategoryMiniApps category = categories.get(position);
-        holder.categoryLabel.setText(category.categoryName);
+        MiniAppCategory category = categories.get(position);
+        // Use getters here
+        holder.categoryLabel.setText(category.getCategoryName());
 
-        MiniAppAdapter miniAppAdapter = new MiniAppAdapter(context, category.miniApps);
+        MiniAppAdapter miniAppAdapter = new MiniAppAdapter(context, category.getMiniApps());
         holder.recyclerView.setLayoutManager(new GridLayoutManager(context, 3));
         holder.recyclerView.setAdapter(miniAppAdapter);
     }

@@ -1,4 +1,4 @@
-package com.coopbank.androidtencentnfi;
+package com.coopbank.androidtencentnfi.models;
 
 public class Transaction {
     private String date;       // e.g., "2025-08-01"

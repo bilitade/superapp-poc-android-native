@@ -1,4 +1,4 @@
-package com.coopbank.androidtencentnfi;
+package com.coopbank.androidtencentnfi.fragements;
 
 import android.os.Bundle;
 import androidx.annotation.NonNull;
@@ -9,6 +9,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
+import com.coopbank.androidtencentnfi.R;
+import com.coopbank.androidtencentnfi.models.Transaction;
+import com.coopbank.androidtencentnfi.adapters.TransactionAdapter;
 
 import java.util.ArrayList;
 import java.util.List;

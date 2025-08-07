@@ -1,5 +1,5 @@
 // MiniAppAdapter.java
-package com.coopbank.androidtencentnfi;
+package com.coopbank.androidtencentnfi.adapters;
 
 import android.app.Activity;
 import android.content.Context;
@@ -10,16 +10,18 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
+import com.coopbank.androidtencentnfi.models.MiniApp;
+import com.coopbank.androidtencentnfi.R;
 import com.tencent.tmf.mini.api.TmfMiniSDK;
 import com.tencent.tmf.mini.api.bean.MiniStartOptions;
 import java.util.List;
 
 public class MiniAppAdapter extends RecyclerView.Adapter<MiniAppAdapter.MiniAppViewHolder> {
 
-    private List<MiniAppModel> miniApps;
+    private List<MiniApp> miniApps;
     private Context context;
 
-    public MiniAppAdapter(Context context, List<MiniAppModel> miniApps) {
+    public MiniAppAdapter(Context context, List<MiniApp> miniApps) {
         this.context = context;
         this.miniApps = miniApps;
     }
@@ -32,7 +34,7 @@ public class MiniAppAdapter extends RecyclerView.Adapter<MiniAppAdapter.MiniAppV
 
     @Override
     public void onBindViewHolder(MiniAppViewHolder holder, int position) {
-        MiniAppModel app = miniApps.get(position);
+        MiniApp app = miniApps.get(position);
         holder.name.setText(app.name);
         Glide.with(context).load(app.iconUrl).into(holder.icon);
         holder.itemView.setOnClickListener(v -> {
