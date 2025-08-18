@@ -2,36 +2,46 @@
 <resources>
 
     <!-- Brand Primary (Blue Coop) -->
-    <color name="primary_00adef">#00adef</color>
-    <color name="primary_dark_007bb8">#007bb8</color>
-    <color name="onprimary_white_ffffff">#FFFFFF</color>
+    <color name="primary_00adef">#00ADEf</color>            <!-- Primary main -->
+    <color name="primary_dark_007bb8">#007BB8</color>       <!-- Primary dark / variant -->
+    <color name="primary_light_66CFFF">#66CFFF</color>      <!-- Primary light -->
 
-    <!-- Secondary (Black) -->
+    <!-- Secondary (Black / Gray) -->
     <color name="secondary_000000">#000000</color>
-    <color name="secondary_dark_1a1a1a">#1a1a1a</color>
-    <color name="onsecondary_white_ffffff">#FFFFFF</color>
+    <color name="secondary_dark_1a1a1a">#1A1A1A</color>
+    <color name="secondary_light_333333">#333333</color>
 
     <!-- Accent (Orange) -->
-    <color name="accent_e38524">#e38524</color>
+    <color name="accent_e38524">#E38524</color>
 
-    <!-- Background and Surface (Light mode) -->
+    <!-- Background & Surface (Light mode) -->
     <color name="background_white_ffffff">#FFFFFF</color>
-    <color name="onbackground_black_000000">#000000</color>
     <color name="surface_f8f9fa">#F8F9FA</color>
+    <color name="onbackground_black_000000">#000000</color>
     <color name="onsurface_121212">#121212</color>
 
-    <!-- Background and Surface (Dark mode) -->
+    <!-- Background & Surface (Dark mode) -->
     <color name="nightBackgroundColor">#121212</color>
-    <color name="nightOnBackground">#FFFFFF</color>
     <color name="nightSurfaceColor">#1E1E1E</color>
+    <color name="nightOnBackground">#FFFFFF</color>
     <color name="nightOnSurface">#E0E0E0</color>
 
     <!-- Error -->
     <color name="error_b00020">#B00020</color>
     <color name="onerror_white_ffffff">#FFFFFF</color>
 
+    <!-- Card overlay / translucent surfaces -->
+    <color name="card_surface_5">#0D00ADEf</color> <!-- 5% opacity of primary -->
+
     <!-- Standard Shades -->
     <color name="black_000000">#000000</color>
     <color name="white_ffffff">#FFFFFF</color>
+    <color name="white_f3fbfe">#F3FBFE</color>
+    <color name="black_121212">#121212</color>
+
+
+    <color name="onprimary_white_ffffff">#FFFFFF</color>
+    <color name="onsecondary_white_ffffff">#FFFFFF</color>
+    <color name="statusBarLightBlue">#66CFFF</color>
 
 </resources>

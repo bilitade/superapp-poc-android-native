@@ -1,26 +1,26 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+
     <style name="ThemeOverlay.App.Toolbar" parent="ThemeOverlay.Material3.ActionBar">
-        <!-- Icon colors -->
         <item name="colorControlNormal">?attr/colorOnPrimary</item>
         <item name="colorControlActivated">?attr/colorPrimary</item>
         <item name="colorControlHighlight">?attr/colorPrimary</item>
-
-        <!-- Text color -->
         <item name="android:textColorPrimary">?attr/colorOnPrimary</item>
     </style>
-    <!-- Base application theme. -->
+
     <style name="Theme.Coopapp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Primary brand color. -->
+
+        <!-- Primary brand color -->
         <item name="colorPrimary">@color/primary_00adef</item>
         <item name="colorPrimaryVariant">@color/primary_dark_007bb8</item>
-        <item name="colorOnPrimary">@color/secondary_000000</item> <!-- black text on primary -->
+        <item name="colorOnPrimary">@color/secondary_000000</item> <!-- black text -->
+        <item name="colorPrimarySurface">@color/black_121212</item>
 
-        <!-- Secondary brand color. -->
+        <!-- Secondary brand color -->
         <item name="colorSecondary">@color/secondary_000000</item>
-        <item name="colorSecondaryVariant">@color/secondary_000000</item>
-        <item name="colorOnSecondary">@color/secondary_000000</item>
+        <item name="colorSecondaryVariant">@color/secondary_dark_1a1a1a</item>
+        <item name="colorOnSecondary">@color/white_ffffff</item>
 
-        <!-- Background & surface -->
+        <!-- Background & Surface -->
         <item name="android:colorBackground">@color/nightBackgroundColor</item>
         <item name="colorOnBackground">@color/nightOnBackground</item>
         <item name="colorSurface">@color/nightSurfaceColor</item>
@@ -31,9 +31,15 @@
         <item name="colorError">@color/error_b00020</item>
         <item name="colorOnError">@color/onerror_white_ffffff</item>
 
-        <!-- Status bar and navigation bar -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- System bars -->
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
         <item name="android:navigationBarColor">@color/nightSurfaceColor</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+
+        <item name="custom_textColor">#00adef</item>
+        <item name="custom_backgroundColor">#212121</item>
+        <item name="custom_iconTint">#848484</item>
+
     </style>
+
 </resources>

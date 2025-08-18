@@ -11,9 +11,9 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/appicon"
-        android:label="CoopApp"
-        android:roundIcon="@drawable/appicon"
+        android:icon="@drawable/ic_applogo"
+        android:label="Gamta"
+        android:roundIcon="@drawable/ic_applogo"
         android:supportsRtl="true"
         android:theme="@style/Theme.Coopapp">
         <activity android:name=".screens.HomeActivity"

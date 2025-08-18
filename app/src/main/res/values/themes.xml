@@ -1,37 +1,48 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="ThemeOverlay.App.Toolbar" parent="ThemeOverlay.Material3.ActionBar">
-        <!-- Icon colors -->
         <item name="colorControlNormal">?attr/colorOnPrimary</item>
         <item name="colorControlActivated">?attr/colorPrimary</item>
         <item name="colorControlHighlight">?attr/colorPrimaryVariant</item>
-
-        <!-- Text color -->
         <item name="android:textColorPrimary">?attr/colorOnPrimary</item>
     </style>
-    <!-- Base application theme. -->
+
     <style name="Theme.Coopapp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
 
-        <!-- Primary brand color. -->
+        <!-- Primary brand color -->
         <item name="colorPrimary">@color/primary_00adef</item>
         <item name="colorPrimaryVariant">@color/primary_dark_007bb8</item>
         <item name="colorOnPrimary">@color/onprimary_white_ffffff</item>
-        <!-- Secondary brand color. -->
+        <item name="colorPrimarySurface">@color/white_f3fbfe</item>
+
+        <!-- Secondary brand color -->
         <item name="colorSecondary">@color/secondary_000000</item>
         <item name="colorSecondaryVariant">@color/secondary_dark_1a1a1a</item>
         <item name="colorOnSecondary">@color/onsecondary_white_ffffff</item>
-        <!-- Background & surface -->
+
+        <!-- Background & Surface -->
         <item name="android:colorBackground">@color/background_white_ffffff</item>
         <item name="colorOnBackground">@color/onbackground_black_000000</item>
         <item name="colorSurface">@color/surface_f8f9fa</item>
         <item name="colorOnSurface">@color/onsurface_121212</item>
+
         <!-- Accent and error -->
         <item name="colorAccent">@color/accent_e38524</item>
         <item name="colorError">@color/error_b00020</item>
         <item name="colorOnError">@color/onerror_white_ffffff</item>
-        <!-- System bar -->
+
+        <!-- System bars -->
         <item name="android:statusBarColor">?attr/colorPrimary</item>
         <item name="android:navigationBarColor">@color/surface_f8f9fa</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+
+        <!-- Font -->
+        <item name="android:fontFamily">@font/roboto</item>
+
+        <item name="custom_textColor">#ffffff</item>
+        <item name="custom_backgroundColor">#00adef</item>
+        <item name="custom_iconTint">#f4f4f4f4</item>
+
     </style>
+
 </resources>

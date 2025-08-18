@@ -6,30 +6,34 @@
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     android:clipToPadding="false"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="30dp"
     app:cardElevation="4dp"
     app:strokeColor="?attr/colorPrimary"
     app:cardBackgroundColor="?attr/colorSurface">
 
     <LinearLayout
+       android:background="?attr/colorSurface"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="10dp">
 
         <TextView
             android:id="@+id/categoryLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="18sp"
-            android:textStyle="bold"
+            android:paddingBottom="8dp"
+            android:paddingLeft="16dp"
             android:textColor="?attr/colorOnSurface"
-            android:paddingBottom="8dp" />
+            android:textSize="18sp"
+            android:fontFamily="@font/roboto_condensed"
+            android:textStyle="normal" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/innerRecyclerView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:padding="8dp"
             android:nestedScrollingEnabled="false" />
 
     </LinearLayout>

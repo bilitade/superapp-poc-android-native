@@ -34,26 +34,37 @@ public class HomeFragment extends Fragment {
     private MiniAppCategoryAdapter categoryAdapter;
     private final List<MiniAppCategory> categoriesList = new ArrayList<>();
 
-    // Cache fields
+    // Cache fields: increased cache duration for better UX, avoid frequent fetching on theme change etc.
     private long lastFetchTime = 0L;
-    private static final long CACHE_DURATION_MS = 10_000; // 10 seconds cache
+    private static final long CACHE_DURATION_MS = 5 * 60 * 1000; // 5 minutes cache
     private List<MiniAppCategory> cachedCategories = new ArrayList<>();
+
+    private boolean isFetching = false;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
         RecyclerView recyclerView = view.findViewById(R.id.categoryRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
-        categoryAdapter = new MiniAppCategoryAdapter(requireContext(), categoriesList);
+        if (categoryAdapter == null) {
+            categoryAdapter = new MiniAppCategoryAdapter(requireContext(), categoriesList);
+        }
         recyclerView.setAdapter(categoryAdapter);
 
+        setupBalanceToggle(view);
+
+        // Load categories with cache check & prevent multiple concurrent fetches
         loadAllCategories();
 
-        // 👁️ Balance toggle UI setup
+        return view;
+    }
+
+    private void setupBalanceToggle(View view) {
         View accountCardView = view.findViewById(R.id.account_card);
         TextView balanceAmount = accountCardView.findViewById(R.id.balanceAmount);
         TextView currencyLabel = accountCardView.findViewById(R.id.currencyLabel);
@@ -61,78 +72,164 @@ public class HomeFragment extends Fragment {
 
         balanceAmount.setText("••••••");
         currencyLabel.setText("");
-        toggleVisibility.setImageResource(R.drawable.icon_eye_show);
+        toggleVisibility.setImageResource(R.drawable.ic_eye_show);
 
         final boolean[] isVisible = {false};
         toggleVisibility.setOnClickListener(v -> {
             if (isVisible[0]) {
                 balanceAmount.setText("••••••");
                 currencyLabel.setText("");
-                toggleVisibility.setImageResource(R.drawable.icon_eye_show);
+                toggleVisibility.setImageResource(R.drawable.ic_eye_show);
             } else {
                 balanceAmount.setText("12,345.67"); // Replace with real balance dynamically
                 currencyLabel.setText("ETB");
-                toggleVisibility.setImageResource(R.drawable.icon_eye_hide);
+                toggleVisibility.setImageResource(R.drawable.ic_eye_hide);
             }
             isVisible[0] = !isVisible[0];
         });
-
-        return view;
     }
 
     private void loadAllCategories() {
         long now = System.currentTimeMillis();
 
-        if (now - lastFetchTime < CACHE_DURATION_MS && !cachedCategories.isEmpty()) {
-            // Use cached data
-            updateCategoriesList(cachedCategories);
+        // If cache valid, update UI and return early
+        if (!cachedCategories.isEmpty() && (now - lastFetchTime) < CACHE_DURATION_MS) {
             Log.d(TAG, "Loaded categories from cache");
+            updateCategoriesList(cachedCategories);
             return;
         }
 
-        // Fetch fresh data and update cache
-        TmfMiniSDK.getRecentList(recentList -> requireActivity().runOnUiThread(() -> {
-            List<MiniApp> recentApps = new ArrayList<>();
-            for (com.tencent.tmf.mini.api.bean.MiniApp app : recentList) {
-                recentApps.add(new MiniApp(app.appId, app.name, app.iconUrl, app.appCategory));
-            }
+        // Prevent multiple fetches if one is in progress
+        if (isFetching) {
+            Log.d(TAG, "Fetch already in progress, skipping");
+            return;
+        }
+        isFetching = true;
 
-            // Keep top 6 recent apps
-            if (recentApps.size() > 6) {
-                recentApps = recentApps.subList(0, 6);
-            }
-
-            List<MiniAppCategory> newCategories = new ArrayList<>();
-
-            if (!recentApps.isEmpty()) {
-                newCategories.add(new MiniAppCategory("Recent Apps", recentApps));
-            }
-
-            SearchOptions options = new SearchOptions("", "", "");
-            TmfMiniSDK.searchMiniApp(options, (code, msg, data) -> requireActivity().runOnUiThread(() -> {
-                List<MiniApp> miniApps = new ArrayList<>();
-                if (code == MiniCode.CODE_OK && data != null) {
-                    for (com.tencent.tmf.mini.api.bean.MiniApp app : data) {
-                        miniApps.add(new MiniApp(app.appId, app.name, app.iconUrl, app.appCategory));
-                    }
+        try {
+            // Fetch recent list async, run on UI thread safely
+            TmfMiniSDK.getRecentList(recentList -> {
+                if (!isAdded()) { // Fragment might be detached
+                    isFetching = false;
+                    return;
                 }
+                requireActivity().runOnUiThread(() -> {
+                    List<MiniApp> recentApps = new ArrayList<>();
+                    for (com.tencent.tmf.mini.api.bean.MiniApp app : recentList) {
+                        recentApps.add(new MiniApp(app.appId, app.name, app.iconUrl, app.appCategory));
+                    }
 
-                Log.d(TAG, "Fetched " + miniApps.size() + " apps");
-                List<MiniAppCategory> groupedCategories = groupAppsByCustomCategories(miniApps, newCategories);
-                cachedCategories = groupedCategories;
-                lastFetchTime = System.currentTimeMillis();
+                    if (recentApps.size() > 3) {
+                        recentApps = recentApps.subList(0, 3);
+                    }
 
-                updateCategoriesList(groupedCategories);
-            }));
-        }));
+                    List<MiniAppCategory> newCategories = new ArrayList<>();
+                    if (!recentApps.isEmpty()) {
+                        newCategories.add(new MiniAppCategory("Recent Apps", recentApps));
+                    }
+
+                    SearchOptions options = new SearchOptions("", "", "");
+                    TmfMiniSDK.searchMiniApp(options, (code, msg, data) -> {
+                        if (!isAdded()) {
+                            isFetching = false;
+                            return;
+                        }
+                        requireActivity().runOnUiThread(() -> {
+                            List<MiniApp> miniApps = new ArrayList<>();
+                            if (code == MiniCode.CODE_OK && data != null) {
+                                for (com.tencent.tmf.mini.api.bean.MiniApp app : data) {
+                                    miniApps.add(new MiniApp(app.appId, app.name, app.iconUrl, app.appCategory));
+                                }
+                            } else {
+                                Log.w(TAG, "Failed to fetch mini apps: " + msg);
+                            }
+
+                            Log.d(TAG, "Fetched " + miniApps.size() + " apps");
+
+                            List<MiniAppCategory> groupedCategories = groupAppsByCustomCategories(miniApps, newCategories);
+                            cachedCategories = groupedCategories;
+                            lastFetchTime = System.currentTimeMillis();
+                            isFetching = false;
+
+                            updateCategoriesList(groupedCategories);
+                        });
+                    });
+                });
+            });
+        } catch (Exception e) {
+            Log.e(TAG, "Error fetching mini apps", e);
+            isFetching = false;
+        }
     }
 
     private List<MiniAppCategory> groupAppsByCustomCategories(List<MiniApp> allApps, List<MiniAppCategory> baseCategories) {
         Map<String, List<String>> customCategoryMapping = new HashMap<>();
-        customCategoryMapping.put("Payments", List.of("Finance"));
-        customCategoryMapping.put("Games", List.of("action", "adventure"));
-        customCategoryMapping.put("Transportation", List.of("airline", "bus", "ride"));
-        customCategoryMapping.put("Ecommerce", List.of("ecommerce"));
+        customCategoryMapping.put("Payments", List.of(
+                "Finance",
+                "Business Services"
+        ));
+
+        customCategoryMapping.put("Games", List.of(
+                "Sports",
+                "Action",
+                "Adventure",
+                "Casual",
+                "Role-playing"
+        ));
+
+        customCategoryMapping.put("Travel and Tourism", List.of(
+                "Transportation Services",
+                "Travel Service",
+                "Travel & Transportation",
+                "Tourism",
+                "Logistics Services",
+                "Express & Postal",
+                "Automotive"
+        ));
+
+        customCategoryMapping.put("Ecommerce", List.of(
+                "Electronic Business Platform",
+                "Merchant Self-operated",
+                "Cross-border E-commerce",
+                "Local Services"
+        ));
+
+        customCategoryMapping.put("Real Estate", List.of(
+                "Real Estate Services",
+                "Real Estate"
+        ));
+
+        customCategoryMapping.put("Medical", List.of(
+                "Medical Service"
+        ));
+
+        customCategoryMapping.put("Social", List.of(
+                "Social",
+                "Public Service",
+                "Life Service",
+                "Politics and People's Livelihood"
+        ));
+
+        customCategoryMapping.put("IT Technology", List.of(
+                "IT Technology",
+                "Tools",
+                "Information"
+        ));
+
+        customCategoryMapping.put("Education", List.of(
+                "Education Services",
+                "Education"
+        ));
+
+        customCategoryMapping.put("Catering", List.of(
+                "Catering Services",
+                "Catering"
+        ));
+
+        customCategoryMapping.put("Current Affairs", List.of(
+                "Current Affairs"
+        ));
+
         customCategoryMapping.put("Others", new ArrayList<>());
 
         Map<String, List<MiniApp>> groupedApps = new HashMap<>();
@@ -140,7 +237,6 @@ public class HomeFragment extends Fragment {
             groupedApps.put(cat, new ArrayList<>());
         }
 
-        // Gather recent apps so we avoid duplicates
         List<MiniApp> recentApps = new ArrayList<>();
         for (MiniAppCategory cat : baseCategories) {
             if ("Recent Apps".equals(cat.getCategoryName())) {
@@ -174,10 +270,26 @@ public class HomeFragment extends Fragment {
             }
         }
 
-        // Build final list, preserving recent apps at top if present
         List<MiniAppCategory> categories = new ArrayList<>(baseCategories);
 
-        for (String categoryName : List.of("Payments", "Games", "Transportation", "Ecommerce", "Others")) {
+        List<String> orderedCategoryNames = List.of(
+                "Recent Apps",
+                "Payments",
+                "Games",
+                "Travel and Tourism",
+                "Ecommerce",
+                "Real Estate",
+                "Medical",
+                "Social",
+                "IT Technology",
+                "Education",
+                "Catering",
+                "Current Affairs",
+                "Others"
+        );
+
+        for (String categoryName : orderedCategoryNames) {
+            if ("Recent Apps".equals(categoryName)) continue;
             List<MiniApp> apps = groupedApps.get(categoryName);
             if (apps != null && !apps.isEmpty()) {
                 categories.add(new MiniAppCategory(categoryName, apps));
@@ -187,8 +299,10 @@ public class HomeFragment extends Fragment {
     }
 
     private void updateCategoriesList(List<MiniAppCategory> newCategories) {
-        categoriesList.clear();
-        categoriesList.addAll(newCategories);
-        categoryAdapter.notifyDataSetChanged();
+        if (categoryAdapter != null) {
+            categoriesList.clear();
+            categoriesList.addAll(newCategories);
+            categoryAdapter.notifyDataSetChanged();
+        }
     }
 }

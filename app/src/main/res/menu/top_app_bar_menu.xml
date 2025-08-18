@@ -4,15 +4,24 @@
 
     <item
         android:id="@+id/action_mode_toggle"
-        android:icon="@drawable/icon_moon_white"
+        android:icon="@drawable/ic_moon"
+
 
         android:title="Toggle Mode"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/i18n"
+        android:icon="@drawable/ic_i18n"
+        android:title="Notifications"
+
         app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_notifications"
-        android:icon="@drawable/icon_bell_white"
+        android:icon="@drawable/ic_bell"
         android:title="Notifications"
+
         app:showAsAction="ifRoom" />
+
 
 </menu>

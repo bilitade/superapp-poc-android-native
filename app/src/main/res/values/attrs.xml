@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="custom_textColor" format="color"/>
+    <attr name="custom_backgroundColor" format="color"/>
+    <attr name="custom_iconTint" format="color"/>
+</resources>

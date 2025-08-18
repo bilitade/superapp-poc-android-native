@@ -3,13 +3,15 @@ package com.coopbank.androidtencentnfi.screens;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.Gravity;
+import android.widget.PopupMenu;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.ActionBarDrawerToggle;  // Import this
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.drawerlayout.widget.DrawerLayout;  // Import this
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
 import com.coopbank.androidtencentnfi.R;
@@ -23,6 +25,8 @@ import com.tencent.tmf.mini.api.TmfMiniSDK;
 
 import org.json.JSONObject;
 
+import java.util.Locale;
+
 public class HomeActivity extends AppCompatActivity {
 
     private BottomNavigationView bottomNavigationView;
@@ -30,7 +34,6 @@ public class HomeActivity extends AppCompatActivity {
     private SharedPreferences prefs;
     private boolean darkMode;
 
-    // Declare these fields!
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
     private ActionBarDrawerToggle toggle;
@@ -46,7 +49,6 @@ public class HomeActivity extends AppCompatActivity {
 
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         topAppBar = findViewById(R.id.topAppBar);
-
         drawerLayout = findViewById(R.id.drawer_layout);
         navigationView = findViewById(R.id.navigation_view);
 
@@ -73,31 +75,30 @@ public class HomeActivity extends AppCompatActivity {
 
         // Set toggle icon for dark mode
         topAppBar.getMenu().findItem(R.id.action_mode_toggle).setIcon(
-                darkMode ? R.drawable.icon_sun_light : R.drawable.icon_moon_white
+                darkMode ? R.drawable.ic_sun : R.drawable.ic_moon
         );
 
         // App bar menu click handlers
         topAppBar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
+
             if (id == R.id.action_notifications) {
                 loadFragment(new NotificationFragment());
                 return true;
+
             } else if (id == R.id.action_mode_toggle) {
-                boolean isDark = prefs.getBoolean("dark_mode", false);
-                prefs.edit().putBoolean("dark_mode", !isDark).apply();
+                toggleDarkMode();
+                return true;
 
-                AppCompatDelegate.setDefaultNightMode(
-                        !isDark ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO
-                );
-
-                Toast.makeText(this, !isDark ? "Switched to Dark Mode" : "Switched to Light Mode", Toast.LENGTH_SHORT).show();
-                recreate(); // Apply theme by recreating activity
+            } else if (id == R.id.i18n) {
+                showLanguagePopup(); // Fixed: no duplicate popup
                 return true;
             }
+
             return false;
         });
 
-        // Setup ActionBarDrawerToggle to sync drawer and toolbar icon
+        // Setup ActionBarDrawerToggle
         toggle = new ActionBarDrawerToggle(
                 this,
                 drawerLayout,
@@ -128,6 +129,7 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
+    // Load fragment into container
     private void loadFragment(@NonNull Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
@@ -135,6 +137,7 @@ public class HomeActivity extends AppCompatActivity {
                 .commit();
     }
 
+    // Handle QR scan result
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -146,5 +149,55 @@ public class HomeActivity extends AppCompatActivity {
                 TmfMiniSDK.startMiniAppByLink(this, result, null);
             }
         }
+    }
+
+    // Toggle dark mode
+    private void toggleDarkMode() {
+        boolean isDark = prefs.getBoolean("dark_mode", false);
+        prefs.edit().putBoolean("dark_mode", !isDark).apply();
+
+        AppCompatDelegate.setDefaultNightMode(
+                !isDark ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO
+        );
+
+        Toast.makeText(this, !isDark ? "Switched to Dark Mode" : "Switched to Light Mode", Toast.LENGTH_SHORT).show();
+        recreate();
+    }
+
+    // Show language popup menu under the icon
+    private void showLanguagePopup() {
+        PopupMenu popup = new PopupMenu(this, topAppBar, Gravity.END);
+        popup.getMenu().add("English").setOnMenuItemClickListener(item -> {
+            switchLanguage("en");
+            return true;
+        });
+        popup.getMenu().add("Amharic").setOnMenuItemClickListener(item -> {
+            switchLanguage("am");
+            return true;
+        });
+        popup.getMenu().add("Afaan Oromo").setOnMenuItemClickListener(item -> {
+            switchLanguage("om");
+            return true;
+        });
+        popup.getMenu().add("Arabic").setOnMenuItemClickListener(item -> {
+            switchLanguage("ar");
+            return true;
+        });
+        popup.show();
+    }
+
+    // Change app language dynamically
+    private void switchLanguage(String langCode) {
+        prefs.edit().putString("language", langCode).apply();
+
+        Locale locale = new Locale(langCode);
+        Locale.setDefault(locale);
+
+        android.content.res.Configuration config = getResources().getConfiguration();
+        config.setLocale(locale);
+        getResources().updateConfiguration(config, getResources().getDisplayMetrics());
+
+        Toast.makeText(this, "Language changed to " + langCode, Toast.LENGTH_SHORT).show();
+        recreate();
     }
 }
