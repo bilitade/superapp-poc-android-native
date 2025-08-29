@@ -2,9 +2,9 @@
 <resources>
 
     <!-- Brand Primary (Blue Coop) -->
-    <color name="primary_00adef">#00ADEf</color>            <!-- Primary main -->
-    <color name="primary_dark_007bb8">#007BB8</color>       <!-- Primary dark / variant -->
-    <color name="primary_light_66CFFF">#66CFFF</color>      <!-- Primary light -->
+    <color name="primary_00adef">#00ADEf</color>
+    <color name="primary_dark_007bb8">#007BB8</color>
+    <color name="primary_light_66CFFF">#66CFFF</color>
 
     <!-- Secondary (Black / Gray) -->
     <color name="secondary_000000">#000000</color>

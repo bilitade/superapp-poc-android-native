@@ -3,4 +3,6 @@
     <attr name="custom_textColor" format="color"/>
     <attr name="custom_backgroundColor" format="color"/>
     <attr name="custom_iconTint" format="color"/>
+    <attr name="rounded_corner" format="color"/>
+
 </resources>

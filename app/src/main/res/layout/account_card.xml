@@ -1,71 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/accountCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="?attr/custom_backgroundColor"
-    android:paddingBottom="20dp">
+    android:padding="32dp"
+    android:layout_margin="12dp"
+    android:background="@drawable/bg_card_rounded"
+    android:clipToOutline="true"
+    android:elevation="4dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="251dp"
+    <!-- Top Row: Account Type -->
+    <TextView
+        android:id="@+id/accountType"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingStart="68dp"
-        android:paddingEnd="16dp">
+        android:text="Savings Account"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:fontFamily="@font/roboto_regular" />
 
-        <!-- Total Balance Label -->
-        <TextView
-            android:id="@+id/totalBalanceLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/roboto"
-            android:text="@string/total_balance"
-            android:textColor="?attr/custom_textColor"
-            android:textSize="18sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <!-- Middle Row: Balance + Currency + Eye Icon -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
 
         <!-- Balance Amount -->
         <TextView
             android:id="@+id/balanceAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/roboto_condensed"
-            android:text="@string/_12_345_67"
-            android:textColor="?attr/custom_textColor"
-            android:textSize="20sp"
+            android:text="80,000.00"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:fontFamily="@font/roboto_bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/totalBalanceLabel" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <!-- Currency Label -->
         <TextView
             android:id="@+id/currencyLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:fontFamily="@font/roboto"
-            android:text="@string/etb"
-            android:textColor="?attr/custom_textColor"
-            android:textSize="20sp"
+            android:text="ETB"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
             android:textStyle="bold"
+            android:fontFamily="@font/roboto_bold"
+            android:layout_marginStart="4dp"
             app:layout_constraintBaseline_toBaselineOf="@id/balanceAmount"
             app:layout_constraintStart_toEndOf="@id/balanceAmount" />
 
         <!-- Eye Icon -->
         <ImageView
             android:id="@+id/toggleVisibility"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:clickable="true"
-            android:contentDescription="@string/toggle_balance"
-            android:focusable="true"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/ic_eye_hide"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:contentDescription="Toggle Balance"
+            android:clickable="true"
+            android:focusable="true"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/balanceAmount"
+            app:layout_constraintBottom_toBottomOf="@id/balanceAmount"
+            app:tint="@android:color/white" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Bottom Row: Customer Name + Account Number -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+
+        <!-- Customer Name -->
+        <TextView
+            android:id="@+id/customerName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="GEMECHU Tufa"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:fontFamily="@font/roboto_regular"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/accountNumber"
             app:layout_constraintTop_toTopOf="parent"
-            app:tint="?attr/custom_textColor" />
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:ellipsize="end"
+            android:singleLine="true" />
+
+        <!-- Account Number -->
+        <TextView
+            android:id="@+id/accountNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1000300123358"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:fontFamily="@font/roboto_regular"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/customerName"
+            app:layout_constraintBottom_toBottomOf="@id/customerName" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

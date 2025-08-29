@@ -3,8 +3,6 @@ package com.coopbank.androidtencentnfi.screens;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -15,7 +13,6 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
@@ -56,10 +53,8 @@ public class HomeActivity extends AppCompatActivity {
         drawerLayout = findViewById(R.id.drawer_layout);
         navigationView = findViewById(R.id.navigation_view);
 
-        // Toolbar setup
+        // ✅ Let the theme handle toolbar colors
         setSupportActionBar(topAppBar);
-        topAppBar.setTitleTextColor(ContextCompat.getColor(this, android.R.color.white));
-        topAppBar.setNavigationIconTint(ContextCompat.getColor(this, android.R.color.white));
 
         // Default fragment
         if (savedInstanceState == null) {
@@ -102,7 +97,7 @@ public class HomeActivity extends AppCompatActivity {
             return false;
         });
 
-        // Setup ActionBarDrawerToggle
+        // Drawer toggle
         toggle = new ActionBarDrawerToggle(
                 this,
                 drawerLayout,
@@ -113,56 +108,22 @@ public class HomeActivity extends AppCompatActivity {
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
-        // Force hamburger icon to always be white
-        if (toggle.getDrawerArrowDrawable() != null) {
-            toggle.getDrawerArrowDrawable().setColor(ContextCompat.getColor(this, android.R.color.white));
-        }
-
-        // Navigation drawer item clicks
-        navigationView.setNavigationItemSelectedListener(item -> {
-            int id = item.getItemId();
-
-            if (id == R.id.nav_edit_profile) {
-                Toast.makeText(this, "Edit Profile clicked", Toast.LENGTH_SHORT).show();
-            } else if (id == R.id.nav_security) {
-                Toast.makeText(this, "Security clicked", Toast.LENGTH_SHORT).show();
-            } else if (id == R.id.nav_privacy) {
-                Toast.makeText(this, "Privacy clicked", Toast.LENGTH_SHORT).show();
-            } else if (id == R.id.nav_terms) {
-                Toast.makeText(this, "Terms & Conditions clicked", Toast.LENGTH_SHORT).show();
-            } else if (id == R.id.nav_version) {
-                Toast.makeText(this, "Version info clicked", Toast.LENGTH_SHORT).show();
-            }
-
-            drawerLayout.closeDrawers();
-            return true;
-        });
+        // ✅ Remove hardcoded white hamburger, let theme decide
     }
 
-    // Inflate menu and tint icons/text white
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.top_app_bar_menu, menu);
 
-        for (int i = 0; i < menu.size(); i++) {
-            MenuItem item = menu.getItem(i);
+        // ✅ Remove manual tinting — icons will use ?attr/colorOnPrimary / ?attr/colorOnSurface automatically
 
-            // Remove icon for i18n menu; we only want abbreviation text
-            if (item.getItemId() == R.id.i18n) {
-                item.setIcon(null);
-            } else if (item.getIcon() != null) {
-                item.getIcon().mutate().setTint(ContextCompat.getColor(this, android.R.color.white));
-            }
-        }
-
-        // Dark/light mode toggle icon
+        // Dark/light mode toggle icon (only swap drawable)
         MenuItem toggleItem = menu.findItem(R.id.action_mode_toggle);
         if (toggleItem != null) {
             toggleItem.setIcon(darkMode ? R.drawable.ic_sun : R.drawable.ic_moon);
-            toggleItem.getIcon().mutate().setTint(ContextCompat.getColor(this, android.R.color.white));
         }
 
-        // Set i18n abbreviation always white
+        // i18n abbreviation text (no forced white, will follow theme text color)
         MenuItem i18nItem = menu.findItem(R.id.i18n);
         if (i18nItem != null) {
             String lang = prefs.getString("language", "en");
@@ -173,9 +134,8 @@ public class HomeActivity extends AppCompatActivity {
                 case "ar": abbrev = "AR"; break;
                 default: abbrev = "ENG"; break;
             }
-            SpannableString spanString = new SpannableString(abbrev);
-            spanString.setSpan(new ForegroundColorSpan(ContextCompat.getColor(this, android.R.color.white)), 0, abbrev.length(), 0);
-            i18nItem.setTitle(spanString);
+            i18nItem.setTitle(abbrev);
+            i18nItem.setIcon(null);
         }
         return true;
     }

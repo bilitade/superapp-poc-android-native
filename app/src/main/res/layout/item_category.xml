@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     android:clipToPadding="false"
-    app:cardCornerRadius="30dp"
+    app:cardCornerRadius="15dp"
     app:cardElevation="4dp"
     app:strokeColor="?attr/colorPrimary"
     app:cardBackgroundColor="?attr/colorSurface">
@@ -26,14 +26,14 @@
             android:paddingLeft="16dp"
             android:textColor="?attr/colorOnSurface"
             android:textSize="18sp"
-            android:fontFamily="@font/roboto_condensed"
+
             android:textStyle="normal" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/innerRecyclerView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="8dp"
+
             android:nestedScrollingEnabled="false" />
 
     </LinearLayout>

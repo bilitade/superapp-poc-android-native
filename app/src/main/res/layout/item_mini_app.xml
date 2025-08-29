@@ -28,8 +28,8 @@ android:layout_height="wrap_content"
 android:gravity="center"
 android:text="App Name"
 android:textColor="?attr/colorOnBackground"
-android:textSize="14sp"
-    android:fontFamily="@font/roboto_condensed"
+    android:textSize="12sp"
+
 android:maxLines="2"
 android:ellipsize="end" />
     </LinearLayout>

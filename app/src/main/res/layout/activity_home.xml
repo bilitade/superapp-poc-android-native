@@ -5,6 +5,7 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginTop="16dp"
     android:background="?attr/colorSurface"
     android:fitsSystemWindows="true">
 
@@ -13,14 +14,14 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?attr/custom_backgroundColor"
+        android:background="?attr/colorSurface"
         android:fitsSystemWindows="true">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/topAppBar"
             android:layout_width="0dp"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/custom_backgroundColor"
+            android:background="?attr/colorSurface"
             android:elevation="0dp"
             android:fitsSystemWindows="true"
             app:layout_constraintTop_toTopOf="parent"
@@ -29,7 +30,11 @@
             app:navigationIcon="@drawable/ic_menu"
             app:navigationIconTint="?attr/colorOnPrimary"
             app:menu="@menu/top_app_bar_menu"
-            app:title="Hi,Gemechu" />
+            app:title="GAMTA"
+            app:titleCentered="true"
+            app:titleTextColor="?attr/colorOnBackground"
+            />
+j
         <!-- Fragment container -->
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/nav_host_fragment"

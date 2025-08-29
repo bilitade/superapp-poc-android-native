@@ -32,10 +32,10 @@
         <item name="colorOnError">@color/onerror_white_ffffff</item>
 
         <!-- System bars -->
-        <item name="android:statusBarColor">?attr/colorPrimary</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
         <item name="android:navigationBarColor">@color/surface_f8f9fa</item>
 <!--        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>-->
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
 
         <!-- Font -->
         <item name="android:fontFamily">@font/roboto</item>
@@ -44,6 +44,7 @@
         <item name="custom_backgroundColor">#00adef</item>
         <item name="custom_iconTint">#f4f4f4f4</item>
 
+        <item name="rounded_corner">#f4f4f4f4</item>
     </style>
 
 </resources>
