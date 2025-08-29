@@ -34,7 +34,8 @@
         <!-- System bars -->
         <item name="android:statusBarColor">?attr/colorPrimary</item>
         <item name="android:navigationBarColor">@color/surface_f8f9fa</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+<!--        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>-->
+        <item name="android:windowLightStatusBar">false</item>
 
         <!-- Font -->
         <item name="android:fontFamily">@font/roboto</item>

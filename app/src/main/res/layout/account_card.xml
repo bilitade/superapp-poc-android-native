@@ -1,78 +1,72 @@
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/accountCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/primary_00adef"
     android:orientation="vertical"
-    android:paddingStart="20dp"
-    android:paddingEnd="20dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="20dp"
-    android:layout_margin="0dp">
+    android:background="?attr/custom_backgroundColor"
+    android:paddingBottom="20dp">
 
-    <!-- Total Balance Label + Eye Icon Row -->
-    <LinearLayout
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="251dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:paddingStart="68dp"
+        android:paddingEnd="16dp">
 
+        <!-- Total Balance Label -->
         <TextView
             android:id="@+id/totalBalanceLabel"
-            android:layout_width="154dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:fontFamily="@font/roboto"
             android:text="@string/total_balance"
-
-            android:textColor="?attr/colorOnSurface"
+            android:textColor="?attr/custom_textColor"
             android:textSize="18sp"
-            android:textStyle="normal" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            android:id="@+id/toggleVisibility"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_marginStart="4dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:padding="2dp"
-            android:contentDescription="@string/toggle_balance"
-            android:src="@drawable/ic_eye_hide"
-            app:tint="?attr/colorOnSurface" />
-
-    </LinearLayout>
-
-    <!-- Total Balance Number and Currency Row -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
+        <!-- Balance Amount -->
         <TextView
             android:id="@+id/balanceAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="?attr/colorOnSurface"
+            android:fontFamily="@font/roboto_condensed"
             android:text="@string/_12_345_67"
-            android:textSize="28sp"
+            android:textColor="?attr/custom_textColor"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:fontFamily="@font/roboto_condensed" />
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/totalBalanceLabel" />
 
+        <!-- Currency Label -->
         <TextView
             android:id="@+id/currencyLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
+            android:fontFamily="@font/roboto"
             android:text="@string/etb"
-            android:textColor="?attr/colorOnSurface"
-            android:textSize="28sp"
+            android:textColor="?attr/custom_textColor"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:fontFamily="@font/roboto" />
-    </LinearLayout>
+            app:layout_constraintBaseline_toBaselineOf="@id/balanceAmount"
+            app:layout_constraintStart_toEndOf="@id/balanceAmount" />
+
+        <!-- Eye Icon -->
+        <ImageView
+            android:id="@+id/toggleVisibility"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:clickable="true"
+            android:contentDescription="@string/toggle_balance"
+            android:focusable="true"
+            android:src="@drawable/ic_eye_hide"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="?attr/custom_textColor" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </LinearLayout>

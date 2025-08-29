@@ -36,8 +36,8 @@
         <item name="android:navigationBarColor">@color/nightSurfaceColor</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
 
-        <item name="custom_textColor">#00adef</item>
-        <item name="custom_backgroundColor">#212121</item>
+        <item name="custom_textColor">#ffffff</item>
+        <item name="custom_backgroundColor">#00adef</item>
         <item name="custom_iconTint">#848484</item>
 
     </style>

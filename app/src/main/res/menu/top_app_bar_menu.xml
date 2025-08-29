@@ -11,8 +11,8 @@
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/i18n"
-        android:icon="@drawable/ic_i18n"
-        android:title="Notifications"
+         android:title="ENG"
+
 
         app:showAsAction="ifRoom" />
 

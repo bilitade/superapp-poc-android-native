@@ -70,15 +70,15 @@ public class HomeFragment extends Fragment {
         TextView currencyLabel = accountCardView.findViewById(R.id.currencyLabel);
         ImageView toggleVisibility = accountCardView.findViewById(R.id.toggleVisibility);
 
-        balanceAmount.setText("••••••");
-        currencyLabel.setText("");
+        balanceAmount.setText("XXXXXXX");
+        currencyLabel.setText("ETB");
         toggleVisibility.setImageResource(R.drawable.ic_eye_show);
 
         final boolean[] isVisible = {false};
         toggleVisibility.setOnClickListener(v -> {
             if (isVisible[0]) {
-                balanceAmount.setText("••••••");
-                currencyLabel.setText("");
+                balanceAmount.setText("XXXXXXX");
+                currencyLabel.setText("ETB");
                 toggleVisibility.setImageResource(R.drawable.ic_eye_show);
             } else {
                 balanceAmount.setText("12,345.67"); // Replace with real balance dynamically
@@ -164,7 +164,7 @@ public class HomeFragment extends Fragment {
 
     private List<MiniAppCategory> groupAppsByCustomCategories(List<MiniApp> allApps, List<MiniAppCategory> baseCategories) {
         Map<String, List<String>> customCategoryMapping = new HashMap<>();
-        customCategoryMapping.put("Payments", List.of(
+        customCategoryMapping.put("Banking Services", List.of(
                 "Finance",
                 "Business Services"
         ));
@@ -274,7 +274,7 @@ public class HomeFragment extends Fragment {
 
         List<String> orderedCategoryNames = List.of(
                 "Recent Apps",
-                "Payments",
+                "Banking Services",
                 "Games",
                 "Travel and Tourism",
                 "Ecommerce",

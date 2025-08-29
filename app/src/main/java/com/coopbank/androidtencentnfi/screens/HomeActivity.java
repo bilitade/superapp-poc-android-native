@@ -3,7 +3,11 @@ package com.coopbank.androidtencentnfi.screens;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
@@ -11,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
@@ -43,7 +48,6 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
-        // Initialize SharedPreferences and dark mode
         prefs = getSharedPreferences("settings", MODE_PRIVATE);
         darkMode = prefs.getBoolean("dark_mode", false);
 
@@ -51,6 +55,11 @@ public class HomeActivity extends AppCompatActivity {
         topAppBar = findViewById(R.id.topAppBar);
         drawerLayout = findViewById(R.id.drawer_layout);
         navigationView = findViewById(R.id.navigation_view);
+
+        // Toolbar setup
+        setSupportActionBar(topAppBar);
+        topAppBar.setTitleTextColor(ContextCompat.getColor(this, android.R.color.white));
+        topAppBar.setNavigationIconTint(ContextCompat.getColor(this, android.R.color.white));
 
         // Default fragment
         if (savedInstanceState == null) {
@@ -73,11 +82,6 @@ public class HomeActivity extends AppCompatActivity {
             return false;
         });
 
-        // Set toggle icon for dark mode
-        topAppBar.getMenu().findItem(R.id.action_mode_toggle).setIcon(
-                darkMode ? R.drawable.ic_sun : R.drawable.ic_moon
-        );
-
         // App bar menu click handlers
         topAppBar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
@@ -91,7 +95,7 @@ public class HomeActivity extends AppCompatActivity {
                 return true;
 
             } else if (id == R.id.i18n) {
-                showLanguagePopup(); // Fixed: no duplicate popup
+                showLanguagePopup();
                 return true;
             }
 
@@ -109,6 +113,12 @@ public class HomeActivity extends AppCompatActivity {
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
+        // Force hamburger icon to always be white
+        if (toggle.getDrawerArrowDrawable() != null) {
+            toggle.getDrawerArrowDrawable().setColor(ContextCompat.getColor(this, android.R.color.white));
+        }
+
+        // Navigation drawer item clicks
         navigationView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
 
@@ -129,7 +139,47 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
-    // Load fragment into container
+    // Inflate menu and tint icons/text white
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.top_app_bar_menu, menu);
+
+        for (int i = 0; i < menu.size(); i++) {
+            MenuItem item = menu.getItem(i);
+
+            // Remove icon for i18n menu; we only want abbreviation text
+            if (item.getItemId() == R.id.i18n) {
+                item.setIcon(null);
+            } else if (item.getIcon() != null) {
+                item.getIcon().mutate().setTint(ContextCompat.getColor(this, android.R.color.white));
+            }
+        }
+
+        // Dark/light mode toggle icon
+        MenuItem toggleItem = menu.findItem(R.id.action_mode_toggle);
+        if (toggleItem != null) {
+            toggleItem.setIcon(darkMode ? R.drawable.ic_sun : R.drawable.ic_moon);
+            toggleItem.getIcon().mutate().setTint(ContextCompat.getColor(this, android.R.color.white));
+        }
+
+        // Set i18n abbreviation always white
+        MenuItem i18nItem = menu.findItem(R.id.i18n);
+        if (i18nItem != null) {
+            String lang = prefs.getString("language", "en");
+            String abbrev;
+            switch (lang) {
+                case "am": abbrev = "አማ"; break;
+                case "om": abbrev = "OR"; break;
+                case "ar": abbrev = "AR"; break;
+                default: abbrev = "ENG"; break;
+            }
+            SpannableString spanString = new SpannableString(abbrev);
+            spanString.setSpan(new ForegroundColorSpan(ContextCompat.getColor(this, android.R.color.white)), 0, abbrev.length(), 0);
+            i18nItem.setTitle(spanString);
+        }
+        return true;
+    }
+
     private void loadFragment(@NonNull Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
@@ -137,7 +187,6 @@ public class HomeActivity extends AppCompatActivity {
                 .commit();
     }
 
-    // Handle QR scan result
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -151,7 +200,6 @@ public class HomeActivity extends AppCompatActivity {
         }
     }
 
-    // Toggle dark mode
     private void toggleDarkMode() {
         boolean isDark = prefs.getBoolean("dark_mode", false);
         prefs.edit().putBoolean("dark_mode", !isDark).apply();
@@ -164,14 +212,13 @@ public class HomeActivity extends AppCompatActivity {
         recreate();
     }
 
-    // Show language popup menu under the icon
     private void showLanguagePopup() {
         PopupMenu popup = new PopupMenu(this, topAppBar, Gravity.END);
         popup.getMenu().add("English").setOnMenuItemClickListener(item -> {
             switchLanguage("en");
             return true;
         });
-        popup.getMenu().add("Amharic").setOnMenuItemClickListener(item -> {
+        popup.getMenu().add("አማርኛ").setOnMenuItemClickListener(item -> {
             switchLanguage("am");
             return true;
         });
@@ -186,7 +233,6 @@ public class HomeActivity extends AppCompatActivity {
         popup.show();
     }
 
-    // Change app language dynamically
     private void switchLanguage(String langCode) {
         prefs.edit().putString("language", langCode).apply();
 
