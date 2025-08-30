@@ -83,7 +83,7 @@
             android:id="@+id/customerName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="GEMECHU Tufa"
+            android:text="GEMECHU TUFA"
             android:textColor="@android:color/white"
             android:textSize="16sp"
             android:fontFamily="@font/roboto_regular"

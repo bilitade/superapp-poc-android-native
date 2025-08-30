@@ -1,4 +1,4 @@
-package com.coopbank.androidtencentnfi.fragements;
+package com.coopbank.androidtencentnfi.fragments.Dashboard;
 
 import android.os.Bundle;
 import android.util.Log;

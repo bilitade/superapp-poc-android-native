@@ -17,9 +17,9 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
 import com.coopbank.androidtencentnfi.R;
-import com.coopbank.androidtencentnfi.fragements.HomeFragment;
-import com.coopbank.androidtencentnfi.fragements.NotificationFragment;
-import com.coopbank.androidtencentnfi.fragements.TransactionFragment;
+import com.coopbank.androidtencentnfi.fragments.Dashboard.HomeFragment;
+import com.coopbank.androidtencentnfi.fragments.Dashboard.NotificationFragment;
+import com.coopbank.androidtencentnfi.fragments.Dashboard.TransactionFragment;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
@@ -113,7 +113,7 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.top_app_bar_menu, menu);
+        getMenuInflater().inflate(R.menu.home_appbar_menu, menu);
 
         // ✅ Remove manual tinting — icons will use ?attr/colorOnPrimary / ?attr/colorOnSurface automatically
 

@@ -21,6 +21,7 @@ pluginManagement {
         maven {
             url 'https://maven-dev.tcmppcloud.com/fHKFBbEjd/repository/maven-public/'
         }
+        maven { url 'https://jitpack.io' }
     }
 }
 

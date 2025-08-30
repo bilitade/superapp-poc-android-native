@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/introFragment">
+
+    <!-- Intro -->
+    <fragment
+        android:id="@+id/introFragment"
+        android:name="com.coopbank.androidtencentnfi.fragments.Auth.IntroFragment"
+        android:label="IntroFragment">
+        <action
+            android:id="@+id/action_introFragment_to_authPhoneFragment"
+            app:destination="@id/authPhoneFragment"/>
+        <action
+            android:id="@+id/action_introFragment_to_authPinLoginFragment"
+            app:destination="@id/authPinLoginFragment"/>
+    </fragment>
+
+    <!-- Phone Verification -->
+    <fragment
+        android:id="@+id/authPhoneFragment"
+        android:name="com.coopbank.androidtencentnfi.fragments.Auth.AuthPhoneFragment"
+        android:label="AuthPhoneFragment">
+        <action
+            android:id="@+id/action_authPhoneFragment_to_authOtpFragment"
+            app:destination="@id/authOtpFragment" />
+    </fragment>
+
+    <!-- PIN Login -->
+    <fragment
+        android:id="@+id/authPinLoginFragment"
+        android:name="com.coopbank.androidtencentnfi.fragments.Auth.AuthPinLoginFragment"
+        android:label="AuthPinLoginFragment"/>
+
+    <!-- OTP -->
+    <fragment
+        android:id="@+id/authOtpFragment"
+        android:name="com.coopbank.androidtencentnfi.fragments.Auth.AuthOtpFragment"
+        android:label="OTP">
+        <action
+            android:id="@+id/action_authOtpFragment_to_authPinSetupFragment"
+            app:destination="@id/authPinSetupFragment"/>
+    </fragment>
+
+    <!-- PIN Setup -->
+    <fragment
+        android:id="@+id/authPinSetupFragment"
+        android:name="com.coopbank.androidtencentnfi.fragments.Auth.AuthPinSetupFragment"
+        android:label="Setup PIN">
+        <action
+            android:id="@+id/action_authPinSetupFragment_to_authPinConfirmFragment"
+            app:destination="@id/authPinConfirmFragment"/>
+    </fragment>
+
+    <!-- PIN Confirm -->
+    <fragment
+        android:id="@+id/authPinConfirmFragment"
+        android:name="com.coopbank.androidtencentnfi.fragments.Auth.AuthPinConfirmFragment"
+        android:label="Confirm PIN">
+        <action
+            android:id="@+id/action_authPinConfirmFragment_to_authSuccessFragment"
+            app:destination="@id/authSuccessFragment"/>
+    </fragment>
+
+    <!-- Success -->
+    <fragment
+        android:id="@+id/authSuccessFragment"
+        android:name="com.coopbank.androidtencentnfi.fragments.Auth.AuthSuccessFragment"
+        android:label="Success" />
+</navigation>
